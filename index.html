@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Sneha ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+/* =====================================================
+   FIRST SCREEN
+===================================================== */
+.first-screen {
+    margin: 0; padding: 0; box-sizing: border-box;
+    min-height: 100vh; overflow-x: hidden;
+    background: linear-gradient(135deg,#16051c,#4b123d,#a32c67,#260b32);
+    color: white; font-family: 'Poppins', sans-serif;
+    display: flex; justify-content: center; align-items: center; position: relative;
+}
+.first-screen * { box-sizing: border-box; }
+.first-screen .background-glow {
+    position: fixed; width: 450px; height: 450px; border-radius: 50%;
+    background: #ff45a5; filter: blur(150px); opacity: .22;
+    animation: glow 6s infinite alternate; pointer-events: none; z-index: 0;
+}
+@keyframes glow { from { transform: scale(.8); opacity:.15; } to { transform: scale(1.4); opacity:.4; } }
+.first-screen .container { width: 92%; max-width: 850px; text-align: center; padding: 55px 20px; position: relative; z-index: 2; }
+.first-screen .small-title { font-size: 13px; letter-spacing: 7px; color: #ffd4e8; text-transform: uppercase; animation: fadeIn 2s ease; }
+.first-screen .main-title {
+    font-family: 'Great Vibes', cursive; font-size: clamp(65px,12vw,115px);
+    line-height: 1.2; margin: 25px 0; color: #fff1f8;
+    text-shadow: 0 0 10px #ff8fc8, 0 0 30px #ff45a5, 0 0 65px #ff45a5;
+    animation: titleAnimation 3s ease-in-out infinite alternate;
+}
+@keyframes titleAnimation {
+    from { text-shadow: 0 0 10px #ff8fc8,0 0 25px #ff45a5; transform: scale(1); }
+    to { text-shadow: 0 0 20px white,0 0 50px #ff45a5,0 0 90px #ff45a5; transform: scale(1.035); }
+}
+.first-screen .love { font-family: 'Playfair Display', serif; font-size: clamp(25px,5vw,42px); font-style: italic; color: #ffd2e8; margin-bottom: 20px; animation: fadeIn 3s ease; }
+.first-screen .message { max-width: 650px; margin: 25px auto; font-size: clamp(15px,3vw,19px); font-weight: 300; line-height: 2; color: #ffe6f1; animation: fadeIn 4s ease; }
+.first-screen .highlight { font-family: 'Great Vibes', cursive; font-size: clamp(35px,7vw,55px); color: #ffb8da; margin: 25px 0; }
+.first-screen .divider { width: 140px; height: 2px; background: linear-gradient(90deg,transparent,#ffb1d4,transparent); margin: 25px auto; }
+.first-screen .countdown-title { font-size: 12px; letter-spacing: 4px; color: #ffd1e5; margin-top: 35px; }
+.first-screen .countdown { display: flex; justify-content: center; gap: 13px; flex-wrap: wrap; margin: 25px auto; }
+.first-screen .time-box { width: 90px; padding: 17px 5px; border: 1px solid #ff9bcb70; border-radius: 15px; background: #ffffff12; backdrop-filter: blur(10px); box-shadow: 0 0 20px #ff45a525; }
+.first-screen .time-box span { display: block; font-size: 30px; font-weight: 600; color: white; }
+.first-screen .time-box small { color: #ffc8e1; font-size: 10px; letter-spacing: 2px; }
+.first-screen .footer { margin-top: 35px; color: #ffc6df; font-size: 12px; letter-spacing: 2px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+
+/* =====================================================
+   CHAT (WHATSAPP-STYLE, ALWAYS VISIBLE)
+===================================================== */
+.chat-panel {
+    position: fixed; bottom: 22px; left: 22px; width: 360px; max-width: calc(100vw - 32px);
+    height: 560px; max-height: calc(100vh - 44px); background: #fff; border-radius: 22px;
+    box-shadow: 0 25px 70px #00000055; z-index: 9001; display: flex; flex-direction: column;
+    overflow: hidden; font-family: 'Poppins', sans-serif; transition: all .35s cubic-bezier(.2,.9,.3,1.2);
+}
+.chat-panel.minimized { transform: translateY(calc(100% - 60px)); opacity: 0; pointer-events: none; }
+.chat-panel-head { background: linear-gradient(100deg,#d63384,#a855f7); color: white; padding: 14px 16px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.chat-panel-head .avatar { width: 42px; height: 42px; border-radius: 50%; background: #ffffff35; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.chat-panel-head .who { flex: 1; min-width: 0; }
+.chat-panel-head .who b { display: block; font-size: 15px; }
+.chat-panel-head .who small { display: block; font-size: 10px; opacity: .85; }
+.chat-panel-head .close-btn { background: #ffffff25; border: none; color: white; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.chat-panel-body { flex: 1; overflow-y: auto; padding: 16px 14px; background-color: #f7e9f1; background-size: cover; background-position: center; background-blend-mode: overlay; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; }
+.chat-bubble { max-width: 82%; padding: 10px 13px; border-radius: 15px; font-size: 13px; line-height: 1.55; word-wrap: break-word; overflow-wrap: anywhere; position: relative; box-shadow: 0 2px 6px #0000000a; animation: bubbleIn .35s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.chat-bubble.mine { align-self: flex-end; background: #ffd9e8; border-bottom-right-radius: 4px; color: #602448; }
+.chat-bubble.theirs { align-self: flex-start; background: white; border-bottom-left-radius: 4px; color: #602448; border: 1px solid #f5d8e7; }
+.chat-bubble .t { display: block; font-size: 9px; color: #a87f97; margin-top: 4px; text-align: right; }
+.chat-panel-foot { padding: 10px; background: #fff; border-top: 1px solid #f4dce8; display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.chat-panel-foot input { flex: 1; min-width: 0; border: 1px solid #f0c9dc; border-radius: 25px; padding: 12px 15px; outline: none; font-size: 14px; font-family: inherit; background: #fff8fb; color: #602448; }
+.chat-panel-foot button { width: 44px; height: 44px; border: none; border-radius: 50%; background: linear-gradient(135deg,#ff4f91,#a855f7); color: white; font-size: 18px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.chat-panel .float-heart { position: absolute; bottom: -20px; color: #ff8fc8; font-size: 18px; pointer-events: none; animation: floatHeartUp 4s linear forwards; z-index: 1; }
+@keyframes floatHeartUp { 0% { transform: translateY(0) rotate(0); opacity: .9; } 100% { transform: translateY(-400px) rotate(360deg); opacity: 0; } }
+.chat-toggle { position: fixed; bottom: 22px; left: 22px; z-index: 9002; width: 62px; height: 62px; border-radius: 50%; border: none; background: linear-gradient(135deg,#ff4f91,#a855f7); color: white; font-size: 28px; box-shadow: 0 8px 28px #ff4f9180; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .25s; }
+.chat-toggle:hover { transform: scale(1.08); }
+.chat-toggle .chat-badge { position: absolute; top: -4px; right: -4px; background: #fff; color: #d63384; font-size: 11px; font-weight: 700; min-width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px #00000033; display: none; }
+.chat-toggle .chat-badge.show { display: flex; }
+@media (max-width: 480px) {
+    .chat-panel { left: 0; bottom: 0; width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; }
+    .chat-toggle { bottom: 18px; left: 18px; width: 56px; height: 56px; font-size: 26px; }
+    .first-screen .container { padding: 40px 10px; }
+    .first-screen .time-box { width: 72px; }
+    .first-screen .time-box span { font-size: 24px; }
+    .first-screen .countdown { gap: 8px; }
+}
+
+/* =====================================================
+   INCOMING MESSAGE NOTIFICATION — FROM AYAN
+===================================================== */
+.ayan-notification {
+    position: fixed;
+    top: 22px;
+    left: 22px;
+    width: min(340px, calc(100vw - 44px));
+    z-index: 10010;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 15px;
+    border: 1px solid #ffd0e4;
+    border-radius: 18px;
+    color: #642449;
+    background: linear-gradient(135deg, #fffafd, #ffe7f1);
+    box-shadow: 0 14px 42px #5c164744;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-120%);
+    transition: opacity .3s ease, transform .35s ease, visibility .3s;
+}
+.ayan-notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+.ayan-notification-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 21px;
+    background: linear-gradient(135deg, #ff4f91, #a855f7);
+    box-shadow: 0 4px 14px #d6338445;
+}
+.ayan-notification-content {
+    min-width: 0;
+    flex: 1;
+}
+.ayan-notification-content strong {
+    display: block;
+    margin: 1px 22px 3px 0;
+    font-size: 13px;
+    color: #a12c69;
+}
+.ayan-notification-content span {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #70445d;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.ayan-notification-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 25px;
+    height: 25px;
+    border: 0;
+    border-radius: 50%;
+    color: #a12c69;
+    background: #f9cfe1;
+    font-size: 17px;
+    cursor: pointer;
+}
+@media (max-width: 480px) {
+    .ayan-notification {
+        top: max(12px, env(safe-area-inset-top));
+        left: 12px;
+        width: calc(100vw - 24px);
+        padding: 12px;
+        border-radius: 15px;
+    }
+}
+
+/* =====================================================
+   SECOND SCREEN
+===================================================== */
+.second-screen { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; background:#fff0f6; color:#582342; overflow-x:hidden; }
+.second-screen *, .second-screen *::before, .second-screen *::after { box-sizing:border-box; }
+.second-screen button { font-family:inherit; cursor:pointer; }
+.second-screen section { padding:85px 20px; text-align:center; position:relative; }
+.second-screen .section-title { font-family:'Great Vibes',cursive; font-size:clamp(42px,7vw,68px); color:#d63384; margin-bottom:12px; }
+.second-screen .section-subtitle { color:#a45c81; font-size:13px; margin-bottom:40px; }
+.second-screen .gradient-text { background:linear-gradient(90deg,#ff3d91,#ad48ce,#ff759f); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.second-screen .topbar { position:fixed; z-index:1000; top:0; left:0; width:100%; display:flex; justify-content:space-between; padding:12px 7%; background:#ffffffd9; backdrop-filter:blur(15px); box-shadow:0 2px 20px #d6338415; font-size:12px; color:#c02d78; }
+.second-screen .hero { min-height:100vh; padding:110px 20px 70px; display:flex; justify-content:center; align-items:center; overflow:hidden; background:radial-gradient(circle at 20% 30%,#ffb9d7,transparent 35%),radial-gradient(circle at 80% 70%,#e2b8ff,transparent 35%),linear-gradient(140deg,#fff0f6,#ffe0ee,#f6e4ff); }
+.second-screen .hero-content { max-width:850px; animation:appear 1.5s ease; }
+.second-screen .hero-small { letter-spacing:5px; font-size:12px; color:#b13c78; text-transform:uppercase; }
+.second-screen .hero h1 { font-family:'Great Vibes',cursive; font-size:clamp(65px,12vw,115px); line-height:1.15; margin:20px 0; color:#d63384; text-shadow:0 8px 25px #ffb6d5; }
+.second-screen .hero-description { max-width:600px; margin:auto; line-height:2; font-size:14px; color:#8c496e; }
+.second-screen .hero-photo { width:190px; height:190px; margin:28px auto; border-radius:50%; padding:7px; background:linear-gradient(135deg,#ff4f91,#ffd68a,#c084fc); box-shadow:0 0 35px #ff7eb6; animation:float 4s ease-in-out infinite; }
+.second-screen .hero-photo img { width:100%; height:100%; object-fit:cover; border-radius:50%; border:4px solid white; }
+.second-screen .main-btn { display:inline-block; margin-top:25px; padding:15px 35px; border-radius:50px; color:white; background:linear-gradient(90deg,#ff4f91,#b84ed1); border:none; text-decoration:none; box-shadow:0 8px 25px #e879af70; transition:.3s; }
+.second-screen .main-btn:hover { transform:translateY(-5px) scale(1.04); }
+.second-screen .countdown-section { background:linear-gradient(135deg,#8c2668,#d94d96,#a34bc0); color:white; }
+.second-screen .countdown-section .section-title { color:white; }
+.second-screen .countdown { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-top:35px; }
+.second-screen .count-box { min-width:105px; padding:22px 15px; border-radius:20px; background:#ffffff20; border:1px solid #ffffff55; backdrop-filter:blur(10px); }
+.second-screen .count-box strong { display:block; font-size:35px; color:white; }
+.second-screen .count-box span { font-size:11px; letter-spacing:2px; }
+.second-screen .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:25px; max-width:1100px; margin:auto; }
+.second-screen .photo-card { position:relative; padding:10px; background:white; border-radius:18px; box-shadow:0 10px 35px #b54e8030; transition:.5s; transform:translateY(35px); opacity:0; }
+.second-screen .photo-card.visible { transform:translateY(0); opacity:1; }
+.second-screen .photo-card:hover { transform:translateY(-12px) rotate(-1deg); box-shadow:0 20px 45px #e879af60; }
+.second-screen .photo-card img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:12px; display:block; }
+.second-screen .photo-card p { padding:15px 5px 8px; font-family:'Playfair Display',serif; font-style:italic; color:#bf397b; font-size:16px; }
+.second-screen .photo-card::after { content:"♥"; position:absolute; top:-13px; right:-9px; color:#ff4f91; font-size:29px; animation:heartbeat 1.5s infinite; }
+.second-screen .love-section { background:linear-gradient(135deg,#ffe3ef,#f4dcff); }
+.second-screen .love-card { max-width:680px; margin:auto; padding:45px 30px; border-radius:30px; background:#ffffffbd; border:2px solid #ffc1db; box-shadow:0 20px 60px #d95e9d30; animation:glow 3s infinite alternate; }
+.second-screen .big-heart { font-size:75px; animation:heartbeat 1.2s infinite; }
+.second-screen .love-card h2 { font-family:'Great Vibes',cursive; font-size:65px; color:#e7358a; margin:15px 0; }
+.second-screen .love-card p { line-height:2.1; font-size:14px; color:#985174; }
+.second-screen .message-box { max-width:760px; margin:auto; padding:35px; border-radius:25px; background:white; box-shadow:0 15px 45px #ca579c20; line-height:2.2; font-family:'Playfair Display',serif; font-size:18px; color:#8c3966; }
+.second-screen .signature { display:block; font-family:'Great Vibes',cursive; font-size:45px; color:#e7358a; margin-top:20px; }
+.second-screen .cake-section { background:linear-gradient(145deg,#fff1f7,#f1e4ff); }
+.second-screen .cake { font-size:110px; display:inline-block; animation:float 3s infinite ease-in-out; }
+.second-screen .music-btn { position:fixed; bottom:22px; right:20px; z-index:1001; height:55px; width:55px; border:none; border-radius:50%; background:linear-gradient(135deg,#ff4f91,#a855f7); color:white; font-size:22px; box-shadow:0 5px 25px #d6338460; }
+.second-screen .music-btn.playing { animation:heartbeat 1.5s infinite; }
+.second-screen .floating-heart { position:fixed; z-index:100; bottom:-40px; pointer-events:none; animation:rise linear forwards; color:#ff4f91; }
+.second-screen .sparkle { position:fixed; pointer-events:none; z-index:90; color:#ff80b5; animation:sparkle 1.2s forwards; }
+.second-screen footer { padding:45px 20px; text-align:center; background:#501b43; color:#ffe0ed; line-height:2; }
+.second-screen footer h2 { font-family:'Great Vibes',cursive; font-size:48px; color:#ff91c0; }
+@keyframes heartbeat { 0%,100% {transform:scale(1);} 50% {transform:scale(1.13);} }
+@keyframes float { 0%,100% {transform:translateY(0);} 50% {transform:translateY(-13px);} }
+@keyframes appear { from {opacity:0;transform:translateY(30px);} to {opacity:1;transform:translateY(0);} }
+@keyframes rise { to { transform:translateY(-110vh) rotate(360deg); opacity:0; } }
+@keyframes sparkle { to { transform:translateY(-35px) scale(2); opacity:0; } }
+@keyframes glow { from {box-shadow:0 10px 35px #e879af30;} to {box-shadow:0 10px 55px #e879af75;} }
+@media(max-width:750px) {
+    .second-screen .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .second-screen .photo-card { padding:7px; }
+    .second-screen .photo-card p { font-size:13px; }
+    .second-screen section { padding:65px 15px; }
+    .second-screen .count-box { min-width:75px; padding:16px 9px; }
+    .second-screen .count-box strong { font-size:27px; }
+    .second-screen .topbar { padding:12px 15px; font-size:10px; }
+}
+@media(max-width:390px) {
+    .second-screen .gallery { grid-template-columns:1fr 1fr; }
+    .second-screen .hero h1 { font-size:60px; }
+}
+
+/* =====================================================
+   RESPONSIVE FIX PACK — PRESERVES EXISTING DESIGN/LOGIC
+===================================================== */
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, iframe { max-width: 100%; }
+button, input, textarea, select { max-width: 100%; }
+
+/* Password gate: fixes input/button overflow and small-screen overlap */
+#lockScreen {
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)) !important;
+    align-items: center;
+    justify-content: center;
+}
+#lockScreen > div {
+    box-sizing: border-box !important;
+    width: min(420px, 100%) !important;
+    max-width: 100%;
+    max-height: calc(100vh - 36px);
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+    padding: clamp(22px, 6vw, 45px) clamp(16px, 6vw, 30px) !important;
+    margin: auto;
+}
+#lockScreen > div > div:first-child {
+    font-size: clamp(44px, 13vw, 65px) !important;
+    line-height: 1.15;
+}
+#lockScreen h1 {
+    font-size: clamp(39px, 11vw, 55px) !important;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+#lockScreen p {
+    overflow-wrap: anywhere;
+}
+#passwordForm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+}
+#passwordInput {
+    display: block;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 54px;
+    margin: 0;
+    padding: 14px 12px !important;
+    letter-spacing: clamp(3px, 1.8vw, 10px) !important;
+    font-size: 16px !important;
+    line-height: 1.3;
+    border-radius: 14px !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+#passwordInput::placeholder {
+    color: #fff;
+    opacity: .85;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+#passwordForm button {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 52px;
+    margin: 0 !important;
+    padding: 13px 12px !important;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#passwordForm button:disabled {
+    cursor: wait;
+    opacity: .88;
+    filter: saturate(.85);
+}
+.login-spinner {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    border: 2px solid #a12c6940;
+    border-top-color: #a12c69;
+    border-radius: 50%;
+    animation: loginSpin .7s linear infinite;
+}
+@keyframes loginSpin { to { transform: rotate(360deg); } }
+
+/* Main birthday screens */
+.first-screen, .second-screen {
+    width: 100%;
+    min-width: 0;
+}
+.first-screen .container {
+    width: min(92%, 850px);
+    min-width: 0;
+}
+.first-screen .small-title {
+    letter-spacing: clamp(2px, 1.2vw, 7px);
+    overflow-wrap: anywhere;
+}
+.first-screen .main-title {
+    font-size: clamp(52px, 12vw, 115px);
+    overflow-wrap: anywhere;
+}
+.first-screen .message {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+.second-screen .topbar {
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 42px;
+}
+.second-screen .topbar span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.second-screen .hero-content {
+    width: min(100%, 850px);
+    min-width: 0;
+}
+.second-screen .hero h1 {
+    overflow-wrap: anywhere;
+}
+.second-screen .hero-description,
+.second-screen .message-box,
+.second-screen .love-card {
+    overflow-wrap: anywhere;
+}
+.second-screen .gallery {
+    width: min(100%, 1100px);
+}
+.second-screen .photo-card,
+.second-screen .photo-card img {
+    min-width: 0;
+}
+.second-screen .countdown {
+    max-width: 100%;
+}
+.chat-panel {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+}
+.chat-panel-foot input {
+    width: 100%;
+}
+.ayan-notification {
+    max-width: calc(100vw - 24px);
+}
+.music-btn {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 600px) {
+    #lockScreen {
+        align-items: center;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+    #lockScreen > div {
+        border-radius: 22px !important;
+        max-height: calc(100dvh - 24px);
+    }
+    .first-screen {
+        align-items: flex-start;
+    }
+    .first-screen .container {
+        width: 100%;
+        padding: 34px 16px 110px;
+    }
+    .first-screen .main-title {
+        margin: 18px 0;
+        line-height: 1.12;
+    }
+    .first-screen .small-title {
+        font-size: 10px;
+    }
+    .first-screen .highlight {
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+    .first-screen .countdown-title {
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+    .second-screen section {
+        padding: 58px 14px;
+    }
+    .second-screen .hero {
+        min-height: 100svh;
+        padding: 90px 16px 55px;
+    }
+    .second-screen .hero-small {
+        font-size: 10px;
+        letter-spacing: 2px;
+        line-height: 1.7;
+    }
+    .second-screen .hero h1 {
+        font-size: clamp(48px, 12vw, 72px);
+    }
+    .second-screen .hero-photo {
+        width: clamp(145px, 48vw, 190px);
+        height: clamp(145px, 48vw, 190px);
+    }
+    .second-screen .hero-description {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+    .second-screen .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .second-screen .love-card {
+        padding: 30px 18px;
+    }
+    .second-screen .love-card h2 {
+        font-size: clamp(43px, 12vw, 65px);
+    }
+    .second-screen .message-box {
+        padding: 24px 18px;
+        font-size: 16px;
+        line-height: 1.95;
+    }
+    .second-screen .count-box {
+        min-width: 65px;
+        flex: 1 1 65px;
+        max-width: 110px;
+    }
+    .second-screen .topbar {
+        padding: 10px 12px;
+        font-size: 9px;
+    }
+    .chat-panel {
+        left: 0;
+        bottom: 0;
+        width: 100vw;
+        max-width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        border-radius: 0;
+    }
+    .chat-panel-head {
+        padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .chat-panel-foot {
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+}
+@media (max-width: 360px) {
+    .first-screen .container { padding-left: 12px; padding-right: 12px; }
+    .first-screen .time-box { width: calc(50% - 8px); max-width: 90px; }
+    .second-screen .gallery { gap: 9px; }
+    .second-screen .photo-card { padding: 6px; }
+    .second-screen .count-box { min-width: 58px; padding: 13px 6px; }
+    .second-screen .count-box strong { font-size: 23px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+    #lockScreen { align-items: flex-start; }
+    #lockScreen > div { margin: 12px auto; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="lockScreen" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 20% 20%,#ffb6d5,transparent 40%),radial-gradient(circle at 80% 80%,#c084fc,transparent 45%),linear-gradient(135deg,#5c1647,#bd3982,#4c1d66);transition:opacity 1s,visibility 1s;">
+    <div style="width:min(420px,100%);text-align:center;padding:45px 30px;border-radius:30px;background:#ffffff20;backdrop-filter:blur(22px);border:1px solid #ffffff65;box-shadow:0 20px 80px #24001d77;animation:appear 1.2s ease;">
+        <div style="font-size:65px;animation:heartbeat 1.4s infinite;">💗</div>
+        <h1 style="color:white;font-family:'Great Vibes',cursive;font-size:55px;font-weight:normal;margin:12px 0;">A Little Surprise</h1>
+        <p style="color:#ffe4f0;font-size:13px;margin-bottom:25px;">A special birthday surprise has been created with endless love, just for you Sneha...</p>
+        <form id="passwordForm">
+            <input type="password" id="passwordInput" style="width:100%;padding:16px;text-align:center;letter-spacing:10px;font-size:22px;color:white;border:1px solid #ffffff80;border-radius:15px;outline:none;background:#ffffff20;" placeholder="Enter Secret Password" maxlength="100" autocomplete="off" required>
+            <button type="submit" id="loginButton" style="margin-top:20px;width:100%;padding:15px;border:none;border-radius:15px;color:#a12c69;font-weight:700;font-size:15px;background:linear-gradient(90deg,#fff,#ffd1e4);box-shadow:0 5px 25px #ffb2d0;cursor:pointer;transition:.3s;">
+                <span id="loginButtonText">Unlock My Surprise ❤️</span>
+            </button>
+        </form>
+        <div id="error" style="color:white;font-size:12px;margin-top:14px;min-height:18px;"></div>
+        <p style="margin-top:20px;color:#ffe4f0;font-size:12px;">Made with endless love ✨</p>
+    </div>
+</div>
+
+<!-- FIRST SCREEN -->
+<div class="first-screen" id="firstScreen" style="display:none;">
+    <div class="background-glow"></div>
+    <div class="container">
+        <div class="small-title">A Special Day For Someone Special</div>
+        <h1 class="main-title">Happy Birthday<br>Sneha</h1>
+        <div class="love">My Love ❤️</div>
+        <div class="divider"></div>
+        <p class="message">May your life always be filled with happiness, beautiful memories, endless love and countless reasons to smile.<br>May every new day bring you closer to your dreams.</p>
+        <div class="highlight">Have a Great Journey For Your Life</div>
+        <div class="divider"></div>
+        <p class="message">Today is another beautiful chapter of your life. Keep shining, keep smiling and keep being the wonderful person you are.</p>
+        <div class="highlight">Now You Turn... ✨</div>
+        <div class="countdown-title" id="countdownHeading">COUNTDOWN TO YOUR SPECIAL DAY</div>
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>DAYS</small></div>
+            <div class="time-box"><span id="hours">00</span><small>HOURS</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>MINUTES</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>SECONDS</small></div>
+        </div>
+        <div class="highlight" id="birthdayMessage" style="display:none;">It's Your Special Day! ❤️</div>
+        <div class="footer">MADE WITH ❤️ JUST FOR SNEHA</div>
+        <a href="#secondScreen" class="main-btn" style="display:inline-block;margin-top:20px;padding:14px 30px;border-radius:50px;color:white;background:linear-gradient(90deg,#ff4f91,#b84ed1);text-decoration:none;box-shadow:0 8px 25px #e879af70;">Continue to Your Surprise ✨</a>
+    </div>
+</div>
+
+<!-- CHAT PANEL — ALWAYS VISIBLE -->
+<div class="chat-panel" id="chatPanel">
+    <div class="chat-panel-head">
+        <div class="avatar">💗</div>
+        <div class="who">
+            <b>Ayan</b>
+            <small id="chatPanelStatus">Online • Reply in a moment</small>
+        </div>
+        <button class="close-btn" id="chatClose" aria-label="Minimize chat">×</button>
+    </div>
+    <div class="chat-panel-body" id="chatBody"></div>
+    <form class="chat-panel-foot" id="chatForm">
+        <input id="chatInput" placeholder="Type a message..." maxlength="1500" autocomplete="off">
+        <button type="submit" aria-label="Send">➤</button>
+    </form>
+</div>
+
+<button class="chat-toggle" id="chatToggle" aria-label="Open chat" style="display:none;">
+    💬
+    <span class="chat-badge" id="chatBadge">1</span>
+</button>
+
+<!-- Incoming message notification from Ayan -->
+<div class="ayan-notification" id="ayanNotification" role="status"
+     aria-live="polite" aria-atomic="true" tabindex="0">
+    <div class="ayan-notification-icon">💌</div>
+    <div class="ayan-notification-content">
+        <strong>New message from Ayan ❤️</strong>
+        <span id="ayanNotificationText">Ayan sent you a message.</span>
+    </div>
+    <button class="ayan-notification-close" id="ayanNotificationClose"
+            type="button" aria-label="Dismiss notification">×</button>
+</div>
+
+<!-- SECOND SCREEN -->
+<div class="second-screen" id="secondScreen" style="display:none;">
+    <div class="topbar">
+        <span>💗 SNEHA'S SPECIAL DAY</span>
+        <span id="liveClock">Loading time...</span>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-small">A BEAUTIFUL DAY FOR SOMEONE SPECIAL</div>
+            <h1>Happy Birthday<br><span class="gradient-text">My Beautiful Sneha ❤️</span></h1>
+            <div class="hero-photo"><img id="heroPhoto" src="" alt="Beautiful Sneha"></div>
+            <p class="hero-description">To the most beautiful girl in my world, Sneha... Today is not just another day. Today is the day the most special person came into this world. Your smile makes everything beautiful. Your happiness means everything to me. I created this little world just for you, with all my love. Happy Birthday, My Love! 💕</p>
+            <a href="#memories" class="main-btn">Discover Your Surprise ✨</a>
+            <p style="margin-top:25px;font-size:13px;color:#bd397e">With Love, Your Beloved Ayan ❤️</p>
+        </div>
+    </section>
+
+    <section class="countdown-section">
+        <h2 class="section-title">The Magic Moment 💖</h2>
+        <p>Counting every second until your special birthday!</p>
+        <div class="countdown">
+            <div class="count-box"><strong id="cdDays">00</strong><span>DAYS</span></div>
+            <div class="count-box"><strong id="cdHours">00</strong><span>HOURS</span></div>
+            <div class="count-box"><strong id="cdMinutes">00</strong><span>MINUTES</span></div>
+            <div class="count-box"><strong id="cdSeconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <p id="birthdayStatus" style="margin-top:25px">A beautiful celebration is waiting! 🎂</p>
+    </section>
+
+    <section id="memories">
+        <h2 class="section-title">My Beautiful Sneha</h2>
+        <p class="section-subtitle">Beautiful memories, one very special person ❤️</p>
+        <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="love-section">
+        <h2 class="section-title">A Little Something For You</h2>
+        <div class="love-card">
+            <div class="big-heart">❤️</div>
+            <h2>I Love You Sneha</h2>
+            <p>Sneha, no words can ever explain how special you are to me. You are my favourite thought, my sweetest dream, my reason to smile and my most beautiful feeling.<br><br>If I could make one wish today, it would be to see you smiling every single day.<br><br>You deserve all the happiness, love and magic this universe has to offer.<br><br>I LOVE YOU SO MUCH, SNEHA! ❤️</p>
+            <div style="font-size:30px;margin-top:20px">💞 🌹 💞</div>
+            <p style="margin-top:20px">Always yours, Ayan ❤️</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">A Message From My Heart</h2>
+        <p class="section-subtitle">Written with love, especially for Sneha 💗</p>
+        <div class="message-box">
+            My Dearest Sneha,<br><br>
+            On your special day, I just want to remind you how precious you are to me.<br><br>
+            You are one of the most beautiful blessings in my life. Your smile makes my day brighter and your happiness makes my heart happy.<br><br>
+            I wish that your life is always filled with beautiful surprises, endless laughter, unforgettable memories and dreams that come true.<br><br>
+            May every sunrise bring you a new reason to smile and every sunset leave you with a heart full of happiness.<br><br>
+            I may not always have the perfect words, but one thing will never change: you are incredibly special to me.<br><br>
+            Happy Birthday, My Beautiful Sneha!<br><br>
+            I LOVE YOU FOREVER. ❤️
+            <span class="signature">Forever Yours, Ayan 💗</span>
+        </div>
+    </section>
+
+    <section class="cake-section">
+        <h2 class="section-title">Make A Birthday Wish!</h2>
+        <div class="cake">🎂</div>
+        <h2 style="color:#d63384;font-family:'Great Vibes';font-size:45px;margin-top:15px;">Happy Birthday, Sneha!</h2>
+        <p style="margin-top:15px;color:#a45c81">May all your beautiful wishes come true. 💖</p>
+        <button class="main-btn" onclick="celebrate()" style="cursor:pointer;">Send Birthday Love 🎉</button>
+    </section>
+
+    <section class="love-section">
+        <div class="big-heart">💗</div>
+        <h2 class="section-title">One Last Thing...</h2>
+        <h2 style="font-family:'Great Vibes';font-size:clamp(45px,8vw,75px);color:#d63384;margin:25px 0;">You Are My Forever, Sneha!</h2>
+        <p style="line-height:2;color:#985174">This little website is just a small expression of my love.<br>My feelings for you are much bigger than these words could ever express.<br><br>Keep smiling, keep shining and always stay happy.</p>
+        <h2 style="font-family:'Great Vibes';font-size:48px;color:#e7358a;margin-top:30px;">With All My Love,</h2>
+        <h2 style="font-family:'Great Vibes';font-size:65px;color:#b83282;">Your Beloved AYAN ❤️</h2>
+        <p style="margin-top:25px">SNEHA ❤️ AYAN</p>
+    </section>
+
+    <footer>
+        <h2>Made Just For Sneha ❤️</h2>
+        <p>A little website, a million feelings,<br>and endless love.</p>
+        <p style="margin-top:15px;color:#ffb6d5">Forever & Always 💗</p>
+        <p style="font-size:11px;margin-top:20px">Created with Love by AYAN<br>Specially for SNEHA 🌹</p>
+    </footer>
+</div>
+
+<audio id="bgMusic" loop preload="auto"></audio>
+<button class="music-btn" id="musicButton" onclick="toggleMusic()" title="Music On/Off" style="position:fixed;bottom:22px;right:20px;z-index:1001;height:55px;width:55px;border:none;border-radius:50%;background:linear-gradient(135deg,#ff4f91,#a855f7);color:white;font-size:22px;box-shadow:0 5px 25px #d6338460;display:none;">♪</button>
+
+<script>
+const SUPABASE_URL = "https://xnpotxibljxhswbzfdsn.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhucG90eGlibGp4aHN3YnpmZHNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTI0MTEsImV4cCI6MjExMTg2ODQxMX0.Aai0Hz1abSAVHITYzBwZfiQCgfjpGwd4Dr5GQO_6on8";
+const BUCKET = "sneha-media";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const BIRTHDAY = new Date("2026-12-04T00:00:00+05:30");
+let guestId = null;
+let chatChannel = null;
+let chatMinimized = false;
+let unread = 0;
+let seen = new Set();
+
+function publicUrl(path){
+  if(!path) return "";
+  const { data } = db.storage.from(BUCKET).getPublicUrl(path);
+  return data?.publicUrl || "";
+}
+
+/* =====================================================
+   COUNTDOWNS + CLOCK
+===================================================== */
+function updateFirstCountdown() {
+    const now = new Date();
+    const diff = BIRTHDAY - now;
+    if (diff <= 0) {
+        document.getElementById("countdown").style.display = "none";
+        document.getElementById("countdownHeading").innerText = "TODAY IS YOUR SPECIAL DAY";
+        document.getElementById("birthdayMessage").style.display = "block";
+        return;
+    }
+    document.getElementById("days").innerText = String(Math.floor(diff / 86400000)).padStart(2, "0");
+    document.getElementById("hours").innerText = String(Math.floor(diff % 86400000 / 3600000)).padStart(2, "0");
+    document.getElementById("minutes").innerText = String(Math.floor(diff % 3600000 / 60000)).padStart(2, "0");
+    document.getElementById("seconds").innerText = String(Math.floor(diff % 60000 / 1000)).padStart(2, "0");
+}
+updateFirstCountdown();
+setInterval(updateFirstCountdown, 1000);
+
+function updateSecondCountdown() {
+    const now = new Date();
+    let target = new Date(BIRTHDAY);
+    if (target <= now) target.setFullYear(target.getFullYear() + 1);
+    const diff = target - now;
+    const el = (id) => document.getElementById(id);
+    if (el("cdDays")) {
+        el("cdDays").innerText = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        el("cdHours").innerText = String(Math.floor(diff % 86400000 / 3600000)).padStart(2, "0");
+        el("cdMinutes").innerText = String(Math.floor(diff % 3600000 / 60000)).padStart(2, "0");
+        el("cdSeconds").innerText = String(Math.floor(diff % 60000 / 1000)).padStart(2, "0");
+        el("birthdayStatus").innerText = "Every second brings us closer to your special day! 💗";
+    }
+}
+setInterval(updateSecondCountdown, 1000);
+
+function updateClock() {
+    const now = new Date();
+    const time = now.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+    const date = now.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "long", year: "numeric" });
+    const el = document.getElementById("liveClock");
+    if (el) el.innerHTML = "🕒 " + time + " | " + date;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* =====================================================
+   HEARTS + SPARKLES
+===================================================== */
+const HEARTS = ["❤️","💕","💗","💖","💘","🌸","✨"];
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = HEARTS[Math.floor(Math.random() * HEARTS.length)];
+    heart.style.position = "fixed"; heart.style.bottom = "-50px"; heart.style.color = "#ffacd2";
+    heart.style.pointerEvents = "none"; heart.style.zIndex = "1";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    const duration = 5 + Math.random() * 7;
+    heart.style.animation = `floatUp ${duration}s linear forwards`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), duration * 1000);
+}
+setInterval(createHeart, 350);
+
+for (let i = 0; i < 45; i++) {
+    const star = document.createElement("div");
+    star.className = "sparkle";
+    star.style.position = "fixed"; star.style.width = "4px"; star.style.height = "4px";
+    star.style.background = "white"; star.style.borderRadius = "50%";
+    star.style.boxShadow = "0 0 12px white"; star.style.animation = "twinkle 2s infinite alternate";
+    star.style.left = Math.random() * 100 + "vw"; star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.pointerEvents = "none"; star.style.zIndex = "0";
+    document.body.appendChild(star);
+}
+const style = document.createElement("style");
+style.textContent = `
+    @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; } }
+    @keyframes twinkle { from { opacity: .1; transform: scale(.5); } to { opacity: 1; transform: scale(1.8); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.13); } }
+`;
+document.head.appendChild(style);
+
+/* =====================================================
+   PASSWORD UNLOCK
+===================================================== */
+let loginInProgress = false;
+
+document.getElementById("passwordForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (loginInProgress) return;
+
+    const passwordInput = document.getElementById("passwordInput");
+    const loginButton = document.getElementById("loginButton");
+    const loginButtonText = document.getElementById("loginButtonText");
+    const error = document.getElementById("error");
+    const input = passwordInput.value.trim();
+
+    error.textContent = "";
+    if (!input) {
+        error.textContent = "Please enter the password.";
+        passwordInput.focus();
+        return;
+    }
+
+    loginInProgress = true;
+    loginButton.disabled = true;
+    passwordInput.disabled = true;
+    loginButton.setAttribute("aria-busy", "true");
+    loginButtonText.innerHTML = '<span class="login-spinner" aria-hidden="true"></span> Processing login...';
+    error.textContent = "Please wait while we verify your password...";
+
+    try {
+        const { data, error: rpcErr } = await db.rpc("verify_site_password", {
+            candidate: input
+        });
+
+        if (rpcErr) {
+            error.textContent = "Could not verify password. Please try again.";
+            return;
+        }
+
+        if (!data) {
+            error.textContent = "Oops! Wrong password. Try again, Sneha 💔";
+            passwordInput.value = "";
+            passwordInput.disabled = false;
+            passwordInput.focus();
+            return;
+        }
+
+        error.textContent = "Password verified! Opening your surprise... ❤️";
+        loginButtonText.textContent = "Welcome, Sneha! ❤️";
+        unlockSite();
+    } catch (err) {
+        console.error("Password verification failed:", err);
+        error.textContent = "Connection problem. Please check your internet and try again.";
+    } finally {
+        loginInProgress = false;
+        loginButton.disabled = false;
+        passwordInput.disabled = false;
+        loginButton.removeAttribute("aria-busy");
+
+        // Keep the successful button label visible during the unlock transition.
+        if (document.getElementById("lockScreen").style.visibility !== "hidden") {
+            loginButtonText.textContent = "Unlock My Surprise ❤️";
+        }
+    }
+});
+
+function unlockSite() {
+    document.getElementById("lockScreen").style.opacity = "0";
+    document.getElementById("lockScreen").style.visibility = "hidden";
+    setTimeout(() => { document.getElementById("lockScreen").style.display = "none"; }, 1000);
+    document.getElementById("firstScreen").style.display = "flex";
+    document.getElementById("secondScreen").style.display = "block";
+    document.getElementById("musicButton").style.display = "block";
+    setTimeout(revealPhotos, 400);
+    initContent();
+    initChat();
+}
+
+function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+    const button = document.getElementById("musicButton");
+    if (music.paused) { music.play().then(() => button.classList.add("playing")).catch(() => {}); }
+    else { music.pause(); button.classList.remove("playing"); }
+}
+
+function revealPhotos() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".second-screen .photo-card").forEach((card) => observer.observe(card));
+}
+
+function celebrate() {
+    const emojis = ["🎉","💗","❤️","🌹","✨","💕","🎊","💖","🥰","🎂"];
+    for (let i = 0; i < 80; i++) {
+        setTimeout(() => {
+            const item = document.createElement("div");
+            item.className = "sparkle";
+            item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            item.style.position = "fixed"; item.style.left = Math.random() * 100 + "vw";
+            item.style.top = Math.random() * 100 + "vh"; item.style.fontSize = (18 + Math.random() * 25) + "px";
+            item.style.pointerEvents = "none"; item.style.zIndex = "9999";
+            item.style.animation = "sparkle 1.2s forwards";
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 1300);
+        }, i * 30);
+    }
+    const music = document.getElementById("bgMusic");
+    if (music.paused) music.play().then(() => document.getElementById("musicButton").classList.add("playing")).catch(() => {});
+}
+
+/* =====================================================
+   LOAD CONTENT
+===================================================== */
+async function initContent() {
+    try {
+        const { data: settings } = await db.from("site_settings").select("*").eq("id", 1).maybeSingle();
+        if (settings) {
+            if (settings.hero_photo_path) {
+                const url = publicUrl(settings.hero_photo_path);
+                if (url) document.getElementById("heroPhoto").src = url;
+            }
+            if (settings.music_path) {
+                const url = publicUrl(settings.music_path);
+                if (url) {
+                    const music = document.getElementById("bgMusic");
+                    music.innerHTML = `<source src="${url}" type="audio/mpeg">`;
+                    music.load();
+                    music.play().then(() => document.getElementById("musicButton").classList.add("playing")).catch(() => {});
+                }
+            }
+        }
+
+        const { data: media } = await db.from("media").select("*").eq("active", true).order("sort_order");
+        const photos = (media || []).filter(m => m.kind === "photo");
+
+        const gallery = document.getElementById("gallery");
+        if (gallery) {
+            gallery.innerHTML = photos.map(p => {
+                const url = publicUrl(p.storage_path);
+                return `<div class="photo-card">
+                    <img src="${url}" alt="${p.caption || ""}">
+                    <p>${p.caption || "A beautiful memory 💗"}</p>
+                </div>`;
+            }).join("") || "<p style='grid-column:1/-1;color:#a45c81'>Photos coming soon 💗</p>";
+        }
+
+        if (!settings?.hero_photo_path && photos.length) {
+            const url = publicUrl(photos[0].storage_path);
+            if (url) document.getElementById("heroPhoto").src = url;
+        }
+
+        const heroUrl = document.getElementById("heroPhoto").src;
+        if (heroUrl) {
+            document.getElementById("chatBody").style.backgroundImage = `linear-gradient(rgba(255,240,246,.85),rgba(255,240,246,.85)), url('${heroUrl}')`;
+        }
+
+        revealPhotos();
+    } catch(e) { console.error(e); }
+}
+
+/* =====================================================
+   CHAT — GUEST UUID IN LOCALSTORAGE, NO AUTH NEEDED
+===================================================== */
+function getGuestId() {
+    let id = localStorage.getItem("sneha_guest_id");
+    if (!id) {
+        id = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+            const r = Math.random() * 16 | 0;
+            const v = c === "x" ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+        localStorage.setItem("sneha_guest_id", id);
+    }
+    return id;
+}
+
+const chatPanel = document.getElementById("chatPanel");
+const chatBody = document.getElementById("chatBody");
+const chatBadge = document.getElementById("chatBadge");
+const chatInput = document.getElementById("chatInput");
+const chatForm = document.getElementById("chatForm");
+const chatPanelStatus = document.getElementById("chatPanelStatus");
+const chatToggle = document.getElementById("chatToggle");
+
+const ayanNotification = document.getElementById("ayanNotification");
+const ayanNotificationText = document.getElementById("ayanNotificationText");
+const ayanNotificationClose = document.getElementById("ayanNotificationClose");
+let ayanNotificationTimer = null;
+
+function showAyanNotification(message) {
+    if (!ayanNotification || !ayanNotificationText) return;
+
+    // Display a short, safe text preview; never inject message HTML.
+    const preview = String(message ?? "").trim();
+    ayanNotificationText.textContent = preview || "Ayan sent you a message.";
+    ayanNotification.classList.add("show");
+
+    if (ayanNotificationTimer) clearTimeout(ayanNotificationTimer);
+    ayanNotificationTimer = setTimeout(() => {
+        ayanNotification.classList.remove("show");
+    }, 7000);
+}
+
+function hideAyanNotification() {
+    if (ayanNotificationTimer) clearTimeout(ayanNotificationTimer);
+    ayanNotification?.classList.remove("show");
+}
+
+function openChatFromNotification() {
+    hideAyanNotification();
+    chatMinimized = false;
+    chatPanel.classList.remove("minimized");
+    chatToggle.style.display = "none";
+    unread = 0;
+    chatBadge.classList.remove("show");
+    chatBody.scrollTop = chatBody.scrollHeight;
+    setTimeout(() => chatInput.focus(), 250);
+}
+
+ayanNotification?.addEventListener("click", (event) => {
+    if (event.target === ayanNotificationClose) return;
+    openChatFromNotification();
+});
+ayanNotification?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openChatFromNotification();
+    }
+});
+ayanNotificationClose?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    hideAyanNotification();
+});
+
+document.getElementById("chatClose").addEventListener("click", () => {
+    chatMinimized = true;
+    chatPanel.classList.add("minimized");
+    chatToggle.style.display = "flex";
+});
+chatToggle.addEventListener("click", () => {
+    chatMinimized = false;
+    chatPanel.classList.remove("minimized");
+    chatToggle.style.display = "none";
+    unread = 0;
+    chatBadge.classList.remove("show");
+    setTimeout(() => chatInput.focus(), 300);
+    chatBody.scrollTop = chatBody.scrollHeight;
+});
+
+function escapeHtml(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function addBubble(msg, showIncomingNotification = false) {
+    if (seen.has(msg.id)) return;
+    seen.add(msg.id);
+    // Message is "mine" only if sender is Sneha's guest ID
+    const mine = msg.sender_id === guestId;
+    const div = document.createElement("div");
+    div.className = "chat-bubble " + (mine ? "mine" : "theirs");
+    const time = new Date(msg.created_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+    div.innerHTML = escapeHtml(msg.body).replace(/\n/g, "<br>") + `<span class="t">${time}</span>`;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    if (!mine) {
+        if (showIncomingNotification) {
+            showAyanNotification(msg.body);
+        }
+        if (chatMinimized) {
+            unread++;
+            chatBadge.textContent = unread;
+            chatBadge.classList.add("show");
+        }
+        for (let i = 0; i < 3; i++) {
+            setTimeout(() => {
+                const h = document.createElement("div");
+                h.className = "float-heart";
+                h.textContent = ["💗","💖","❤️"][Math.floor(Math.random() * 3)];
+                h.style.left = Math.random() * 80 + "%";
+                h.style.bottom = "20px";
+                chatPanel.appendChild(h);
+                setTimeout(() => h.remove(), 4000);
+            }, i * 150);
+        }
+    }
+}
+
+async function initChat() {
+    guestId = getGuestId();
+    chatToggle.style.display = "none";
+
+    try {
+        const { data, error } = await db.from("messages")
+            .select("id,sender_id,body,created_at")
+            .eq("conversation_id", guestId)
+            .order("created_at");
+        if (!error) (data || []).forEach(addBubble);
+    } catch (e) {}
+
+    chatChannel = db.channel("guest-chat-" + guestId)
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: "conversation_id=eq." + guestId }, (payload) => addBubble(payload.new, true))
+        .subscribe();
+}
+
+chatForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = chatInput.value.trim();
+    if (!body || !guestId) return;
+    chatInput.value = "";
+    const { error } = await db.from("messages").insert({
+        conversation_id: guestId,
+        sender_id: guestId,
+        body
+    });
+    if (error) {
+        chatPanelStatus.textContent = "Message failed — try again";
+        chatInput.value = body;
+    }
+});
+</script>
+</body>
+</html>
