@@ -590,6 +590,7 @@ button, input, textarea, select { max-width: 100%; }
             <b>Ayan</b>
             <small id="chatPanelStatus">Online • Reply in a moment</small>
         </div>
+        <button class="close-btn" id="enableNotifications" aria-label="Enable browser notifications" title="Enable notifications" style="width:auto;padding:0 9px;border-radius:18px;font-size:11px;white-space:nowrap;">🔔</button>
         <button class="close-btn" id="chatClose" aria-label="Minimize chat">×</button>
     </div>
     <div class="chat-panel-body" id="chatBody"></div>
@@ -1005,6 +1006,57 @@ const ayanNotificationText = document.getElementById("ayanNotificationText");
 const ayanNotificationClose = document.getElementById("ayanNotificationClose");
 let ayanNotificationTimer = null;
 
+document.getElementById("enableNotifications")?.addEventListener("click", async () => {
+    await enableWebsiteNotifications();
+});
+
+// Website notification support.
+// The in-page toast always works while this page is open.
+// Browser notifications work after the visitor grants permission.
+let browserNotificationsEnabled = false;
+
+async function enableWebsiteNotifications() {
+    if (!("Notification" in window)) {
+        chatPanelStatus.textContent = "This browser does not support notifications";
+        return false;
+    }
+    if (Notification.permission === "granted") {
+        browserNotificationsEnabled = true;
+        chatPanelStatus.textContent = "Online • Notifications enabled";
+        return true;
+    }
+    if (Notification.permission === "denied") {
+        chatPanelStatus.textContent = "Allow notifications in browser settings";
+        return false;
+    }
+    const permission = await Notification.requestPermission();
+    browserNotificationsEnabled = permission === "granted";
+    chatPanelStatus.textContent = browserNotificationsEnabled
+        ? "Online • Notifications enabled"
+        : "Online • Reply in a moment";
+    return browserNotificationsEnabled;
+}
+
+function showBrowserMessageNotification(message) {
+    if (!browserNotificationsEnabled || !("Notification" in window) ||
+        Notification.permission !== "granted") return;
+
+    try {
+        const n = new Notification("New message from Ayan ❤️", {
+            body: String(message || "Ayan sent you a message.").slice(0, 180),
+            tag: "sneha-admin-chat",
+            renotify: true
+        });
+        n.onclick = () => {
+            window.focus();
+            openChatFromNotification();
+            n.close();
+        };
+    } catch (err) {
+        console.warn("Browser notification could not be displayed:", err);
+    }
+}
+
 function showAyanNotification(message) {
     if (!ayanNotification || !ayanNotificationText) return;
 
@@ -1012,6 +1064,7 @@ function showAyanNotification(message) {
     const preview = String(message ?? "").trim();
     ayanNotificationText.textContent = preview || "Ayan sent you a message.";
     ayanNotification.classList.add("show");
+    showBrowserMessageNotification(preview);
 
     if (ayanNotificationTimer) clearTimeout(ayanNotificationTimer);
     ayanNotificationTimer = setTimeout(() => {
@@ -1106,6 +1159,8 @@ function addBubble(msg, showIncomingNotification = false) {
 async function initChat() {
     guestId = getGuestId();
     chatToggle.style.display = "none";
+    browserNotificationsEnabled =
+        ("Notification" in window && Notification.permission === "granted");
 
     try {
         const { data, error } = await db.from("messages")
